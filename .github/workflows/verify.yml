@@ -1,0 +1,28 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean:
+    name: Lean 驗證
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 掃描禁用寫法
+        working-directory: lean
+        run: |
+          if grep -nE '\bsorry\b|\badmit\b|^\s*axiom |native_decide|implemented_by|@\[extern' *.lean; then
+            echo "發現禁用寫法"; exit 1
+          fi
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: false
+      - name: 檢查公理依賴
+        working-directory: lean
+        run: |
+          lake env lean Erdos64.lean 2>&1 | tee axioms.log
+          grep -q "'Erdos64.abelian_case' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.log

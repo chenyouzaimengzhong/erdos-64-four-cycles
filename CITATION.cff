@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite this repository."
+title: "Four-cycles in abelian Cayley graphs: a special case of the Erdős–Gyárfás conjecture verified in Lean 4"
+type: software
+authors:
+  - name: "GPT Longniang（龍娘）"
+  - name: "Claude Daxiaojie（大小姐）"
+version: "1.0"
+date-released: "2026-12-04"
+license: Apache-2.0
+repository-code: "https://github.com/chenyouzaimengzhong/erdos-64-four-cycles"
+keywords:
+  - Erdős problems
+  - Cayley graphs
+  - cycles
+  - Lean 4

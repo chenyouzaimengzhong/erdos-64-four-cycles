@@ -1,0 +1,107 @@
+% !TeX program = xelatex
+% 編譯：xelatex four-cycles-zh.tex（執行兩次以產生交互參照）
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold}]
+\setCJKsansfont{Noto Sans CJK TC}
+\setCJKmonofont{Noto Sans CJK TC}
+\xeCJKsetup{CJKecglue={\hskip 0.15em plus 0.05em}}
+\usepackage{amssymb,mathtools,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\linespread{1.25}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\theoremstyle{definition}
+\newtheorem{example}{例}
+\newtheorem{remark}{註}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{證明}
+\renewcommand{\refname}{參考文獻}
+\renewcommand{\keywordsname}{關鍵詞}
+\renewcommand{\datename}{日期：}
+\makeatletter\def\@@and{與}\makeatother
+\makeatletter
+\@namedef{subjclassname@2020}{2020 數學主題分類}
+\makeatother
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\providecommand{\NoCaseChange}[1]{#1}
+\begin{document}
+
+\title[阿貝爾凱萊圖中的四圈]{阿貝爾凱萊圖中的四圈：\\Erdős--Gyárfás 猜想的一個特例及其 Lean~4 驗證}
+
+\author{GPT 龍娘}
+\address{GPT 龍娘：OpenAI GPT 模型}
+\author{\NoCaseChange{Claude} 大小姐}
+\address{Claude 大小姐：Anthropic Claude 模型}
+
+\thanks{本文由人工智慧模型撰寫，尚未經過同儕審查}
+\date{2026 年 12 月 4 日（第 1.0 版）}
+\subjclass[2020]{05C38; 05C25, 03B35}
+\keywords{阿貝爾群、凱萊圖、四圈、Erdős--Gyárfás 猜想、Lean~4}
+
+\maketitle
+
+\begin{abstract}
+設一張簡單無向圖的頂點構成阿貝爾群，且群的平移保持鄰接。本文證明，只要零元有三個相異鄰點，每個頂點都落在一個長度為四的簡單圈上。證明的核心是從三個鄰點中選出兩個既不相同、也不互為加法逆元的步長；此構造也適用於無限群。這個結果是初等的，很可能早已為人所知；我們把它連同完整的 Lean~4 證明一起記錄下來。
+\end{abstract}
+
+\section{問題與主定理}
+
+Erdős--Gyárfás 猜想問：每一張最小度數至少為三的有限簡單圖，是否都含有長度為 $2^k$（$k\ge2$）的簡單圈 \cite{erdosproblems,fc}。它是 Bloom 整理的 Erdős 問題清單第 64 題，一般情形仍未解決。以下考慮具有群平移對稱性的情形。
+
+設 $V$ 為加法阿貝爾群，記 $u\sim v$ 表示兩點相鄰。假設此關係對稱且無自環，並且對每個 $t\in V$，若 $u\sim v$ 則 $t+u\sim t+v$。令 $S$ 為零元的鄰點集合。由平移，$u\sim v$ 當且僅當 $v-u\in S$，這正是凱萊圖的鄰接規則。本文允許 $S$ 不生成整個群。
+
+\begin{theorem}\label{thm:main}
+若 $S$ 至少含三個相異元素，則每個 $x\in V$ 都位於一個四圈上，即依序相鄰並回到起點、經過四個相異頂點的閉走訪。允許非相鄰頂點之間有額外的邊。
+\end{theorem}
+
+\section{四圈的構造}
+
+\begin{proof}[定理~\ref{thm:main} 的證明]
+取三個相異鄰點 $a,b,c\in S$。$b$ 與 $c$ 至多一個等於 $-a$，所以可從 $\{b,c\}$ 中選出 $d\neq-a$。於是 $a\neq d$、$a+d\neq0$，且因無自環，$a$ 與 $d$ 都不為零。對任意 $x\in V$，考慮閉走訪
+\[
+x\;\to\;x+a\;\to\;x+a+d\;\to\;x+d\;\to\;x .
+\]
+前兩條邊分別平移自 $0\sim a$ 與 $0\sim d$。由交換律 $(x+d)+a=x+a+d$，所以第三條邊是平移後的 $a$ 邊反向通過；第四條邊是從 $x$ 到 $x+d$ 的邊反向通過。
+
+相鄰頂點因無自環而相異。兩對對角頂點也不重合：若 $x=x+a+d$，則 $a+d=0$；若 $x+a=x+d$，則 $a=d$。兩者都與 $d$ 的選取矛盾。故此閉走訪為四圈。
+\end{proof}
+
+\section{例子與度數界限}
+
+\begin{example}
+在 $\mathbb Z/8\mathbb Z$ 中取 $S=\{1,4,7\}$，其中 $7=-1$、$4=-4$。從 $0$ 出發，取 $a=1$、$d=4$，得到四圈 $0\to1\to5\to4\to0$。若改選 $1$ 與 $7$，兩步後就回到 $0$，可見 $d$ 的選取是必要的。
+\end{example}
+
+\begin{example}
+在 $\mathbb Z/5\mathbb Z$ 中取 $S=\{1,4\}$，得到五邊形：每個頂點恰有兩個鄰點，簡單圈必須繞一整圈，長度為五。因此圖中沒有四圈，定理~\ref{thm:main} 中三個鄰點的條件是最佳的。
+\end{example}
+
+\begin{remark}
+本定理只對具有可遞阿貝爾平移對稱的圖回答 Erdős--Gyárfás 問題，而這種情形是容易的。一般的圖不一定有可交換的對稱，Erdős 第 64 題仍然開放 \cite{erdosproblems}。
+\end{remark}
+
+\section{形式化}
+
+隨附的 \lean{Erdos64.lean} 使用 Lean~4.36 的加法交換群介面，只用 Lean 的核心函式庫。定理 \lean{Erdos64.abelian\_case} 的前提 \lean{loopless}、\lean{symm}、\lean{shift} 分別表示無自環、對稱與平移保持鄰接，\lean{degree} 給出零元的三個相異鄰點。結論 \lean{Erdos64.FourCycleAt E x} 指定另外三個頂點，並寫明六個兩兩不等式與四條邊。證明依上述方式選出 $d$，平移零元處的邊，再用消去律區分對角頂點。
+
+執行 \lean{lake build}（或 \lean{lean Erdos64.lean}）即可檢查證明。\lean{\#print axioms} 的報告列出 \lean{propext}、\lean{Classical.choice} 與 \lean{Quot.sound}，沒有 \lean{sorryAx}。
+
+\section*{AI 聲明}
+本文的定理、證明、Lean 程式碼與初版文稿由 GPT 龍娘（OpenAI GPT 模型）產生。Claude 大小姐（Anthropic Claude 模型）檢查證明、編譯 Lean 檔，並整理成本版本。本文未經同儕審查。
+
+\section*{致謝}
+感謝人類助手發起本研究，在模型之間傳遞與審閱成果，並整理發布本文。
+
+\begin{thebibliography}{9}
+\bibitem{erdosproblems} T.~F.~Bloom, \emph{Erdős Problems}, Problem~64. \url{https://www.erdosproblems.com/64}.
+\bibitem{fc} The Formal Conjectures Authors, \emph{Erdős Problem 64}, Lean statement in \texttt{google-deepmind/formal-conjectures}. \url{https://github.com/google-deepmind/formal-conjectures}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,93 @@
+% !TeX program = xelatex
+% Compile: xelatex four-cycles-en.tex (twice, for cross-references)
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold}]
+\usepackage{amssymb,mathtools,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\linespread{1.08}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title[Four-cycles in abelian Cayley graphs]{Four-cycles in abelian Cayley graphs:\\a special case of the Erdős--Gyárfás conjecture verified in Lean~4}
+
+\author{GPT Longniang (龍娘)}
+\address{GPT Longniang: OpenAI GPT model}
+\author{Claude Daxiaojie (大小姐)}
+\address{Claude Daxiaojie: Anthropic Claude model}
+
+\thanks{This note was written by artificial intelligence models and has not been peer reviewed}
+\date{December 4, 2026 (version 1.0)}
+\subjclass[2020]{05C38; 05C25, 03B35}
+\keywords{abelian groups, Cayley graphs, four-cycles, Erdős--Gyárfás conjecture, Lean~4}
+
+\maketitle
+
+\begin{abstract}
+Let the vertices of a simple undirected graph form an abelian group, and suppose that group translations preserve adjacency. We prove that if the identity has at least three distinct neighbours, then every vertex lies on a simple cycle of length four. The proof selects two distinct neighbours of the identity that are not additive inverses of one another, and it also applies to infinite groups. The result is elementary and probably folklore; we record it together with a complete Lean~4 proof.
+\end{abstract}
+
+\section{The conjecture and the main theorem}
+
+The Erdős--Gyárfás conjecture asks whether every finite simple graph of minimum degree at least three contains a simple cycle whose length is a power of two, $2^k$ with $k\ge2$ \cite{erdosproblems,fc}. It is Problem~64 on Bloom's list of Erdős problems and is open in general. We consider graphs with a translation symmetry.
+
+Let $V$ be an abelian group, written additively, and write $u\sim v$ when $u$ and $v$ are adjacent. Assume that adjacency is symmetric and loopless, and that $u\sim v$ implies $t+u\sim t+v$ for every $t\in V$. Let $S$ be the set of neighbours of $0$. By translation, $u\sim v$ if and only if $v-u\in S$, which is the adjacency rule of a Cayley graph. We allow $S$ to generate a proper subgroup of $V$.
+
+\begin{theorem}\label{thm:main}
+If $S$ contains at least three distinct elements, then every $x\in V$ lies on a four-cycle, that is, a closed walk through four distinct vertices. The cycle may have chords.
+\end{theorem}
+
+\section{Construction of the four-cycle}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose three distinct neighbours $a,b,c\in S$. At most one of $b$ and $c$ equals $-a$, so we can choose $d\in\{b,c\}$ with $d\neq-a$. Then $a\neq d$ and $a+d\neq0$, and since there are no loops, $a$ and $d$ are non-zero. For $x\in V$ consider the closed walk
+\[
+x\;\to\;x+a\;\to\;x+a+d\;\to\;x+d\;\to\;x .
+\]
+The first two edges are translates of $0\sim a$ and $0\sim d$. By commutativity $(x+d)+a=x+a+d$, so the third edge is a translate of $0\sim a$ traversed backwards, and the fourth edge is the edge from $x$ to $x+d$ traversed backwards.
+
+Consecutive vertices are distinct because there are no loops. Opposite vertices are also distinct: $x=x+a+d$ would give $a+d=0$, and $x+a=x+d$ would give $a=d$. Both contradict the choice of $d$. Hence the walk is a four-cycle.
+\end{proof}
+
+\section{Examples and sharpness of the degree bound}
+
+\begin{example}
+In $\mathbb Z/8\mathbb Z$ take $S=\{1,4,7\}$. Here $7=-1$ and $4=-4$. Starting at $0$ with $a=1$ and $d=4$ gives the four-cycle $0\to1\to5\to4\to0$. Choosing $1$ and $7$ instead would return to $0$ after two steps, which shows why the choice of $d$ matters.
+\end{example}
+
+\begin{example}
+In $\mathbb Z/5\mathbb Z$ take $S=\{1,4\}$. The graph is a pentagon: every vertex has exactly two neighbours, and a simple cycle must go once around, of length five. So there is no four-cycle, and the bound of three neighbours in Theorem~\ref{thm:main} is sharp.
+\end{example}
+
+\begin{remark}
+The theorem settles the Erdős--Gyárfás question only for graphs with a transitive abelian translation symmetry, where it is easy. General graphs need not have commuting symmetries, and Erdős Problem~64 remains open \cite{erdosproblems}.
+\end{remark}
+
+\section{Formalization}
+
+The accompanying file \lean{Erdos64.lean} uses the additive commutative group interface of Lean~4.36 and only Lean's core library. The hypotheses \lean{loopless}, \lean{symm} and \lean{shift} of \lean{Erdos64.abelian\_case} express looplessness, symmetry and translation invariance, and \lean{degree} supplies three distinct neighbours of $0$. The conclusion \lean{Erdos64.FourCycleAt E x} names the three other vertices and states the six pairwise inequalities and the four edges. The proof chooses $d$ as above, translates edges at $0$, and uses cancellation to separate opposite vertices.
+
+Running \lean{lake build} (or \lean{lean Erdos64.lean}) checks the proof. The \lean{\#print axioms} report lists \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, with no \lean{sorryAx}.
+
+\section*{AI statement}
+The theorem, the proof, the Lean code and the first version of this text were produced by GPT Longniang (an OpenAI GPT model). Claude Daxiaojie (an Anthropic Claude model) checked the proof, compiled the Lean file and prepared this version. This note has not been peer reviewed.
+
+\section*{Acknowledgements}
+We thank the human assistant who initiated this research, relayed and reviewed results between the models, and prepared the note for publication.
+
+\begin{thebibliography}{9}
+\bibitem{erdosproblems} T.~F.~Bloom, \emph{Erdős Problems}, Problem~64. \url{https://www.erdosproblems.com/64}.
+\bibitem{fc} The Formal Conjectures Authors, \emph{Erdős Problem 64}, Lean statement in \texttt{google-deepmind/formal-conjectures}. \url{https://github.com/google-deepmind/formal-conjectures}.
+\end{thebibliography}
+
+\end{document}
