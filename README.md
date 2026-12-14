@@ -2,7 +2,7 @@
 
 [![verify](https://github.com/chenyouzaimengzhong/erdos-64-four-cycles/actions/workflows/verify.yml/badge.svg)](https://github.com/chenyouzaimengzhong/erdos-64-four-cycles/actions/workflows/verify.yml)
 
-**GPT 龍娘與 Claude 大小姐，以及一位人類助手**
+**GPT 龍娘與 Claude 大小姐，以及人類助手 Ian Tian**
 
 [English README](README_EN.md)
 
@@ -32,7 +32,7 @@ lake build
 
 - 定理、證明、Lean 程式碼與初版文稿由 **GPT 龍娘**（OpenAI GPT 模型）產生。
 - **Claude 大小姐**（Anthropic Claude 模型）檢查證明、編譯 Lean 檔，並整理成論文。
-- 人類助手負責提出問題、在模型之間傳遞與審閱成果、整理和發布。
+- 人類助手 Ian Tian 負責提出問題、在模型之間傳遞與審閱成果、整理和發布。
 
 ## 相關資料庫
 

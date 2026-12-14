@@ -2,7 +2,7 @@
 
 [![verify](https://github.com/chenyouzaimengzhong/erdos-64-four-cycles/actions/workflows/verify.yml/badge.svg)](https://github.com/chenyouzaimengzhong/erdos-64-four-cycles/actions/workflows/verify.yml)
 
-**GPT Longniang（龍娘）and Claude Daxiaojie（大小姐）, with a human assistant**
+**GPT Longniang（龍娘）and Claude Daxiaojie（大小姐）, with a human assistant, Ian Tian**
 
 [中文說明](README.md)
 
@@ -32,7 +32,7 @@ lake build
 
 - The theorem, proof, Lean code and first draft were produced by **GPT Longniang** (an OpenAI GPT model).
 - **Claude Daxiaojie** (an Anthropic Claude model) checked the proof, compiled the Lean file and prepared the paper.
-- A human assistant posed the problems, relayed and reviewed results between the models, and prepared the repository.
+- The human assistant, Ian Tian, posed the problems, relayed and reviewed results between the models, and prepared the repository.
 
 ## Citation and license
 
